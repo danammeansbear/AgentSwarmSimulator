@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/* Saturnus — modern dark dashboard palette */
+@theme {
+  --color-wv-black: #09090B;
+  --color-wv-dark: #0F0F12;
+  --color-wv-panel: #18181B;
+  --color-wv-border: #27272A;
+  --color-wv-muted: #71717A;
+  --color-wv-text: #E4E4E7;
+  --color-wv-cyan: #38BDF8;
+  --color-wv-green: #4ADE80;
+  --color-wv-amber: #FBBF24;
+  --color-wv-red: #F87171;
+  --color-wv-teal: #2DD4BF;
+}
+
+/* ── Mobile viewport fixes ── */
+html, body {
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+@supports (height: 100dvh) {
+  .h-screen {
+    height: 100dvh !important;
+  }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Cesium widget overrides — remove default UI chrome */
+.cesium-viewer .cesium-widget-credits {
+  display: none !important;
+}
+
+.cesium-viewer .cesium-viewer-toolbar {
+  display: none !important;
+}
+
+.cesium-viewer .cesium-viewer-bottom {
+  display: none !important;
+}
+
+.cesium-viewer .cesium-viewer-animationContainer,
+.cesium-viewer .cesium-viewer-timelineContainer,
+.cesium-viewer .cesium-viewer-fullscreenContainer {
+  display: none !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-wv-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-wv-border);
+  border-radius: 2px;
+}
+
+/* Typography — clean sans-serif with mono for data */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', monospace !important;
+}
+
+/* Subtle glow for status indicators */
+.glow-cyan {
+  text-shadow: 0 0 6px rgba(56, 189, 248, 0.4);
+}
+
+.glow-green {
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.4);
+}
+
+.glow-amber {
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+}
+
+/* Panel glass effect */
+.panel-glass {
+  background: rgba(15, 15, 18, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(39, 39, 42, 0.7);
+}
+
+/* Film grain overlay — rendered by <FilmGrain /> canvas component */
